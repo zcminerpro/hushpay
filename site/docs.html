@@ -11,7 +11,7 @@
 <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/logo-mark.svg" alt="" width="30" height="30">HUSHPAY</a>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/vault">Vault</a><a href="/docs" aria-current="page">Docs</a><a href="/#how">How it works</a></nav>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/vault">Vault</a><a href="/drop">Drop</a><a href="/docs" aria-current="page">Docs</a></nav>
   <div class="right"><a class="btn ghost small" data-x href="#">Follow on X</a><button class="btn small" id="walletBtn" type="button">Connect wallet</button></div>
 </div></header>
 
@@ -20,6 +20,7 @@
     <b>DOCS</b>
     <a href="#overview">Overview</a>
     <a href="#start">Quick start</a>
+    <a href="#drop">Hush Drop</a>
     <a href="#network">Elysium network</a>
     <a href="#how">How it works</a>
     <a href="#costs">Costs</a>
@@ -60,6 +61,18 @@
         <li>Enter any address and press <b>Withdraw all</b>. Gas comes out of the payments themselves, so the wallet you withdraw to needs no HYPE.</li>
       </ol>
       <div class="callout"><b>Tip.</b> Withdraw to a fresh address, not to the wallet you used to claim your name. Sending everything to your main wallet links the payments to it.</div>
+    </section>
+
+    <section id="drop">
+      <h2>Hush Drop</h2>
+      <p><a href="/drop">Hush Drop</a> pays a whole list of people privately in one transaction. Use it for raid and contest rewards, paying a team or a community drop.</p>
+      <ol>
+        <li>Paste one recipient per line: a HUSHPAY name like <code>@casper</code>, a stealth meta-address <code>st:eth:0x...</code>, or a wallet that registered a meta-address in the ERC-6538 registry. Add an amount after it, or set one amount for every line without one.</li>
+        <li>Press <b>Check list</b>. Each recipient is looked up; anyone who cannot be paid privately is skipped and the reason is shown. Nothing is sent yet.</li>
+        <li>Press <b>Send</b>. Up to 100 recipients go in one transaction; longer lists are split automatically.</li>
+      </ol>
+      <p>Every recipient gets their own fresh address and their own note, exactly like a single payment, and finds it in their vault as usual. On chain the drop shows one payer and a crowd of unrelated addresses. In a batch each payment costs about 56,000 gas instead of 72,000.</p>
+      <div class="callout"><b>Note.</b> The amounts and the payer are public, as with any HUSHPAY payment. Plain wallet addresses without a registered meta-address are skipped, because paying them could not be private.</div>
     </section>
 
     <section id="network">
@@ -166,6 +179,6 @@ p·G == <span class="k">P</span>              <span class="c">// it is yours</sp
   </article>
 </main>
 
-<footer><div class="wrap"><span>HUSHPAY. Private payments on Elysium with ERC-5564 stealth addresses. HUSHPAY never holds your money or your keys.</span><nav><a href="/vault">Vault</a><a href="/docs">Docs</a><a data-x href="#">X</a></nav></div><div class="wrap sign"><a href="https://x.com/usehushpay" target="_blank" rel="noopener">@usehushpay</a></div></footer>
+<footer><div class="wrap"><span>HUSHPAY. Private payments on Elysium with ERC-5564 stealth addresses. HUSHPAY never holds your money or your keys.</span><nav><a href="/vault">Vault</a><a href="/drop">Drop</a><a href="/docs">Docs</a><a data-x href="#">X</a></nav></div><div class="wrap sign"><a href="https://x.com/usehushpay" target="_blank" rel="noopener">@usehushpay</a></div></footer>
 <script type="module" src="/docs.js"></script>
 </body></html>

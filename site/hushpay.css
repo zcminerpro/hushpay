@@ -270,3 +270,18 @@ footer .sign a:hover { color: var(--ecto); }
 .faq details p { margin: 10px 0 0; }
 @media (max-width: 900px) { .docs { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 36px; } .toc { position: static; grid-auto-flow: column; overflow-x: auto; gap: 6px; scrollbar-width: none; } .toc b { display: none; } .toc a { white-space: nowrap; background: rgba(243, 238, 255, .04); } }
 @media (max-width: 640px) { .docs { padding-left: 16px; padding-right: 16px; } .kv th { width: 40%; } }
+
+/* Hush Drop */
+textarea { font: 400 15px/1.6 var(--mono); color: var(--ink); background: var(--well); border: 1px solid var(--line2); border-radius: 14px; padding: 13px 14px; width: 100%; resize: vertical; min-height: 170px; }
+textarea:focus { outline: none; border-color: var(--ecto); }
+textarea::placeholder { color: #625574; }
+.droplist { display: grid; margin-top: 18px; border-top: 1px solid var(--line); max-height: 360px; overflow-y: auto; }
+.droprow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.droprow .who { font: 400 15px/1.4 var(--mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.droprow b { font: 400 15px/1.4 var(--mono); color: var(--ink2); }
+.droprow small { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.droprow small .addr { font-size: 13px; }
+.droprow.bad .who, .droprow.bad b { color: var(--muted); text-decoration: line-through; }
+.droprow.bad small { color: var(--warn); }
+.dropsum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 14px; }
+.dropsum b { font: 400 30px/1 var(--head); color: var(--ink); white-space: nowrap; }

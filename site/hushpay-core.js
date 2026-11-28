@@ -230,6 +230,23 @@ export const callAnnounce = (stealth, ephPub, metadata) => abiCall("announce(uin
 export function callPay(st, value) {
   return abiCall("aggregate3Value((address,bool,uint256,bytes)[])", [[st.stealthAddress, false, value, "0x"], [ANNOUNCER, false, 0, callAnnounce(st.stealthAddress, st.ephemeralPub, st.metadata)]]);
 }
+// Hush Drop: many private payments in one transaction. Each item pays its own fresh address
+// and posts its own note, so nothing on chain groups the recipients together.
+export function callDrop(items) {
+  const calls = [];
+  for (const { st, value } of items) {
+    calls.push([st.stealthAddress, false, value, "0x"]);
+    calls.push([ANNOUNCER, false, 0, callAnnounce(st.stealthAddress, st.ephemeralPub, st.metadata)]);
+  }
+  return abiCall("aggregate3Value((address,bool,uint256,bytes)[])", calls);
+}
+// ERC-6538: the stealth meta-address a wallet registered for itself, if any (scheme 1).
+export const callMetaOf = addr => abiCall("stealthMetaAddressOf(address,uint256)", addr, 1);
+export function decodeBytes(h) {
+  const d = String(h || "").slice(2); if (d.length < 128) return "0x";
+  const off = parseInt(d.slice(0, 64), 16) * 2, len = parseInt(d.slice(off, off + 64), 16);
+  return "0x" + d.slice(off + 64, off + 64 + len * 2);
+}
 export function decodeAnnouncement(log) {
   const d = log.data.slice(2), w = i => d.slice(i * 64, i * 64 + 64), at = off => parseInt(d.slice(off * 2, off * 2 + 64), 16);
   const o1 = parseInt(w(0), 16), o2 = parseInt(w(1), 16);

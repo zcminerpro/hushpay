@@ -47,6 +47,10 @@ p·G == P                    -> it is yours
 
 **4. Withdraw without gas.** The vault signs EIP-1559 transactions with each one-time key, right in the page. Gas is paid out of the payment itself, so your main wallet needs no HYPE and is never linked by a funding transfer.
 
+## Hush Drop
+
+`/drop` pays a whole list of recipients privately in one transaction: HUSHPAY names, stealth meta-addresses, or wallets with a meta-address in the ERC-6538 registry. Each recipient gets their own fresh address and their own announcement, batched through `Multicall3.aggregate3Value` (up to 100 per transaction, about 56,000 gas each instead of 72,000).
+
 ## Contracts
 
 HUSHPAY deploys no contract of its own. A payment only touches public contracts already live on Elysium (chain id 99901):
@@ -107,6 +111,8 @@ site/
   home.js            claim a link, the two-view demo, live network data
   pay.js             pay @name privately
   vault.js           scan notes, balances, withdraw all
+  drop.js            Hush Drop: many private payments in one transaction
+  docs.html          user docs
   index.html  u.html  vault.html  hushpay.css
 netlify/functions/
   api.mjs            names -> meta-addresses, cached network stats
