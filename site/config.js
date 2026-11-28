@@ -3,7 +3,7 @@ export const CONFIG = {
   SITE: "HUSHPAY",
   TOKEN_CA: "",            // $HUSHPAY contract address once launched
   BUY_URL: "",             // where to buy it (launchpad or DEX page) once launched
-  X_URL: "",
+  X_URL: "https://x.com/usehushpay",
   CHAIN_ID: 99901,
   CHAIN_NAME: "Elysium",
   RPC: "https://rpc.elysium.kinetiq.xyz",

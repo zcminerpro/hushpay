@@ -5,7 +5,7 @@
 <p align="center"><b>Private payments on Elysium.</b><br>
 One link. A new address for every payment. Withdrawals that pay their own gas.</p>
 
-<p align="center"><a href="https://hushpay.one">hushpay.one</a></p>
+<p align="center"><a href="https://hushpay.one">hushpay.one</a> &nbsp; <a href="https://x.com/usehushpay">@usehushpay</a></p>
 
 ---
 
@@ -117,7 +117,7 @@ test/                unit, API and end-to-end tests, local server
 
 Early and unaudited. The cryptography follows a public standard and the contracts are shared, but the HUSHPAY code is new. Start with small amounts.
 
-The only official `$HUSHPAY` contract address is the one published on hushpay.one and by the official HUSHPAY account on X.
+The only official `$HUSHPAY` contract address is the one published on hushpay.one and by [@usehushpay](https://x.com/usehushpay) on X.
 
 ## License
 
