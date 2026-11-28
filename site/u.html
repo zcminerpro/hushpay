@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1426">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hushpay.css">
+<title>HUSHPAY: pay privately</title>
+<meta name="description" content="Pay this person privately. The money lands at a one-time address only they can open.">
+</head><body>
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/logo-mark.svg" alt="" width="30" height="30">HUSHPAY</a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/vault">Vault</a><a href="/#how">How it works</a></nav>
+  <div class="right"><a class="btn ghost small" data-x href="#">Follow on X</a><button class="btn small" id="walletBtn" type="button">Connect wallet</button></div>
+</div></header>
+<div class="wrap page">
+  <div>
+    <h1 id="name">Loading...</h1>
+    <p class="lede" id="lede">Your payment goes to a one-time address made just for this transfer. Only they can open it. Nobody watching the chain can tie it to them.</p>
+    <ol class="steps-mini">
+      <li>Your browser works out a brand new address for this payment.</li>
+      <li>One transaction sends the money there and posts a note only they can read.</li>
+      <li>On chain it looks like a transfer to a stranger.</li>
+    </ol>
+    <div class="metabox" id="metaBox" hidden><b>Their stealth meta-address</b><span id="meta"></span></div>
+  </div>
+  <form class="card" id="payForm">
+    <p class="cardhead">Private payment</p>
+    <label for="amt">Amount</label>
+    <div class="amt"><input id="amt" inputmode="decimal" placeholder="0.5" autocomplete="off"><span>HYPE</span></div>
+    <div class="quick" id="quick"><button type="button" data-v="0.1">0.1</button><button type="button" data-v="0.5">0.5</button><button type="button" data-v="1">1</button><button type="button" data-v="5">5</button></div>
+    <button class="btn wide" id="payBtn" type="submit">Pay privately</button>
+    <div class="err" id="payErr" aria-live="polite"></div>
+    <div class="sent" id="sent" hidden></div>
+  </form>
+</div>
+<footer><div class="wrap"><span>HUSHPAY. Private payments on Elysium with ERC-5564 stealth addresses. HUSHPAY never holds your money or your keys.</span><nav><a href="/vault">Vault</a><a data-x href="#">X</a></nav></div></footer>
+<script type="module" src="/pay.js"></script>
+</body></html>

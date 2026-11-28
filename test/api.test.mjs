@@ -1,0 +1,15 @@
+globalThis.__HUSHPAY_MEMORY__ = true;
+import assert from "node:assert/strict";
+import * as Gh from "../site/hushpay-core.js";
+const { default: api } = await import("../netlify/functions/api.mjs");
+const call = async (p, body) => { const r = await api(new Request("http://x/api/" + p, body ? { method: "POST", body: JSON.stringify(body) } : {})); return { s: r.status, j: await r.json() }; };
+const ka = 5555n, a = Gh.privToAddress(ka), kb = 6666n, b = Gh.privToAddress(kb);
+const meta = Gh.metaAddress(Gh.keysFromSig("0x" + "11".repeat(65))), ts = Date.now();
+const sign = (k, c) => Gh.signDigest(k, Gh.personalHash(Gh.claimText(c)));
+assert.equal((await call("claim", { name: "casper", addr: a, meta, ts, sig: sign(kb, { name: "casper", addr: a, meta, ts }) })).s, 400);
+assert.equal((await call("claim", { name: "casper", addr: a, meta: "st:eth:0x1234", ts, sig: sign(ka, { name: "casper", addr: a, meta: "st:eth:0x1234", ts }) })).s, 400);
+assert.equal((await call("claim", { name: "casper", addr: a, meta, ts, sig: sign(ka, { name: "casper", addr: a, meta, ts }) })).s, 200);
+assert.equal((await call("claim", { name: "casper", addr: b, meta, ts, sig: sign(kb, { name: "casper", addr: b, meta, ts }) })).s, 409);
+const u = (await call("u/@casper")).j; assert.equal(u.meta, meta); assert.equal(u.addr, undefined, "wallet stays private");
+assert.equal((await call("name?n=casper")).j.ok, false);
+console.log("hushpay api ok");

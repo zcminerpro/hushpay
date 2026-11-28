@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1426">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hushpay.css">
+<title>HUSHPAY: private payments on Elysium</title>
+<meta name="description" content="One link. Every payment lands at a new one-time address that only you can open. Nobody watching the chain can tie them to you.">
+</head><body>
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/logo-mark.svg" alt="" width="30" height="30">HUSHPAY</a>
+  <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/vault">Vault</a><a href="/#how">How it works</a></nav>
+  <div class="right"><a class="btn ghost small" data-x href="#">Follow on X</a><button class="btn small" id="walletBtn" type="button">Connect wallet</button></div>
+</div></header>
+<div class="ticker" aria-label="Elysium right now"><div class="wrap">
+  <span class="on">Elysium<b>99901</b></span>
+  <span>Block<b id="tkBlock">...</b></span>
+  <span>Block time<b id="tkBt">...</b></span>
+  <span>Gas<b id="tkGas">...</b></span>
+  <span>Stealth payments<b id="tkTotal">...</b></span>
+  <span>Last one<b id="tkLast">...</b></span>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Get paid.<br>Quietly.</h1>
+    <p class="lede">One link for everyone who pays you. Each payment lands at a new one-time address that only you can open. The chain sees strangers. You see your money.</p>
+    <form class="claim" id="claimForm"><span class="pre">hushpay.one/@</span><label for="claimIn" class="sr">Your name</label><input id="claimIn" placeholder="yourname" maxlength="20" autocomplete="off" spellcheck="false"><button class="btn" type="submit" id="claimBtn">Get my link</button></form>
+    <div class="claimnote" id="claimNote" aria-live="polite">Free. Two signatures with your wallet, no transactions.</div>
+    <div id="mine" hidden class="card mine"></div>
+    <ul class="proof">
+      <li><b>ERC-5564</b>Open stealth address standard</li>
+      <li><b>No custody</b>Funds go straight to you</li>
+      <li><b>0% fee</b>Only gas, paid in HYPE</li>
+    </ul>
+    <div class="cabox" data-ca></div>
+  </div>
+
+  <div class="card lens" id="lens">
+    <div class="head">
+      <span class="link">hushpay.one/@casper</span>
+      <div class="switch" role="group" aria-label="Choose a view">
+        <button type="button" data-view="chain" aria-pressed="true">Chain view</button>
+        <button type="button" data-view="mine" aria-pressed="false">Casper's view</button>
+      </div>
+    </div>
+    <div class="rows" id="lensRows"></div>
+    <div class="sum"><span id="lensSumLab">Linked to Casper</span><b id="lensSum">nothing</b></div>
+    <p class="foot">Five payments to one link. The addresses are worked out live in your browser with the same math the app uses.</p>
+  </div>
+</div></section>
+
+<section class="band" id="network"><div class="wrap">
+  <div class="sechead">
+    <div><h2>On chain right now</h2><p class="intro">Every ERC-5564 stealth payment announced on Elysium, from any app, read straight from the chain.</p></div>
+    <span class="stamp" id="netStamp">Loading network data...</span>
+  </div>
+  <div class="metrics">
+    <div class="metric"><b id="mTotal">...</b><span>stealth payments announced</span></div>
+    <div class="metric"><b id="mSenders">...</b><span>different senders</span></div>
+    <div class="metric"><b id="mWeek">...</b><span>in the last 7 days</span></div>
+    <div class="metric"><b id="mFunded">...</b><span>one-time addresses still holding HYPE</span></div>
+    <div class="metric"><b id="mCost">...</b><span>network cost of one private payment</span></div>
+    <div class="metric"><b id="mFirst">...</b><span>first stealth payment on this chain</span></div>
+  </div>
+  <div class="chart">
+    <h3>Stealth payments per day</h3>
+    <div class="bars" id="bars" role="img" aria-label="Stealth payments per day"></div>
+    <div class="cap"><span id="capFrom"></span><span id="capMax"></span><span id="capTo"></span></div>
+  </div>
+</div></section>
+
+<section class="band" id="ledger"><div class="wrap">
+  <div class="sechead">
+    <div><h2>Latest stealth payments</h2><p class="intro">Each row is a payment to a one-time address. Try to work out who received it.</p></div>
+    <span class="stamp">Links open the block explorer</span>
+  </div>
+  <div class="tablewrap"><table class="ledger">
+    <thead><tr><th scope="col">When</th><th scope="col" class="hide-sm">Block</th><th scope="col">One-time address</th><th scope="col">Announced by</th><th scope="col" class="num">HYPE there now</th></tr></thead>
+    <tbody id="ledgerRows"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="intro">HUSHPAY uses ERC-5564, the open standard for stealth addresses. Its contracts are already deployed on Elysium, so there is no new contract to trust.</p>
+  <ol class="flow">
+    <li>
+      <div class="n">Once</div>
+      <h3>You get a link</h3>
+      <p>Your wallet signs one message. Your browser turns that signature into two keys: a viewing key that finds payments and a spending key that moves them.</p>
+<pre class="math"><span class="c">// your public meta-address</span>
+<span class="k">S</span> = s·G   <span class="c">spending</span>
+<span class="k">V</span> = v·G   <span class="c">viewing</span>
+link → st:eth:0x<span class="k">S</span><span class="k">V</span></pre>
+    </li>
+    <li>
+      <div class="n">Every payment</div>
+      <h3>The payer makes a new address</h3>
+      <p>The payer's browser picks a random number, works out an address nobody has used before, sends the money there and posts a public note only you can read.</p>
+<pre class="math"><span class="c">// random r, new every time</span>
+R = r·G
+h = keccak(r·<span class="k">V</span>)
+<span class="k">P</span> = <span class="k">S</span> + h·G  <span class="c">→ one-time address</span></pre>
+    </li>
+    <li>
+      <div class="n">Whenever you like</div>
+      <h3>Your vault finds it</h3>
+      <p>Your browser reads the notes, spots yours with the viewing key and rebuilds the private key of each address. Withdraw anywhere; gas comes from the payment.</p>
+<pre class="math"><span class="c">// only you know v and s</span>
+h = keccak(v·R)
+p = s + h
+p·G == <span class="k">P</span>  <span class="c">→ it's yours</span></pre>
+    </li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What changes</h2>
+  <p class="intro">The same payment, sent the usual way and sent through a HUSHPAY link.</p>
+  <div class="tablewrap"><table class="compare">
+    <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Regular transfer</th><th scope="col">HUSHPAY link</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Who received it</th><td>Your wallet, for anyone to see</td><td>A one-time address that leads nowhere</td></tr>
+      <tr><th scope="row">Your other payments</th><td>All in one place, easy to add up</td><td>Spread across unrelated addresses</td></tr>
+      <tr><th scope="row">Your balance and history</th><td>Open to every payer</td><td>Hidden from payers</td></tr>
+      <tr><th scope="row">Gas to withdraw</th><td>From your wallet</td><td>From the payment itself</td></tr>
+      <tr><th scope="row">Who holds the money</th><td>You</td><td>You. HUSHPAY never touches it</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="contracts"><div class="wrap">
+  <h2>Verify it yourself</h2>
+  <p class="intro">HUSHPAY adds no contract of its own. A payment touches only these, all public and already on Elysium.</p>
+  <div class="contracts">
+    <div class="contract"><b>ERC-5564 Announcer</b><p>Holds the public notes that let receivers find their payments.</p><a data-addr="0x55649E01B5Df198D18D95b5cc5051630cfD45564" href="#">0x55649E01B5Df198D18D95b5cc5051630cfD45564</a></div>
+    <div class="contract"><b>ERC-6538 Registry</b><p>The standard registry of stealth meta-addresses.</p><a data-addr="0x6538E6bf4B0eBd30A8Ea093027Ac2422ce5d6538" href="#">0x6538E6bf4B0eBd30A8Ea093027Ac2422ce5d6538</a></div>
+    <div class="contract"><b>Multicall3</b><p>Bundles the payment and its note into one transaction.</p><a data-addr="0xcA11bde05977b3631167028862bE2a173976CA11" href="#">0xcA11bde05977b3631167028862bE2a173976CA11</a></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Know the limits</h2>
+  <p class="intro">A privacy tool is only useful when you know exactly what it hides.</p>
+  <ul class="facts">
+    <li><b>Amounts and payers are public.</b><span>The chain still shows who paid and how much. What it hides is who received it.</span></li>
+    <li><b>Withdrawing can link you.</b><span>Sending everything to your main wallet ties the payments to it. Withdraw to a fresh address to stay private.</span></li>
+    <li><b>Your signature is your key.</b><span>Sign the HUSHPAY message only on this site. Anyone holding that signature can spend your private payments.</span></li>
+    <li><b>Not audited.</b><span>The standard is public and the contracts are shared, but the HUSHPAY website is new. Start small.</span></li>
+  </ul>
+</div></section>
+
+<section class="band closing"><div class="wrap">
+  <h2>Your link is one signature away.</h2>
+  <div class="acts"><a class="btn" href="#claimIn">Get my link</a><a class="btn ghost" href="/vault">Open my vault</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>HUSHPAY. Private payments on Elysium with ERC-5564 stealth addresses. HUSHPAY never holds your money or your keys.</span><nav><a href="/vault">Vault</a><a data-x href="#">X</a></nav></div></footer>
+<script type="module" src="/home.js"></script>
+</body></html>
