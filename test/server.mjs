@@ -4,7 +4,7 @@ import http from "node:http"; import fs from "node:fs"; import path from "node:p
 const { default: api } = await import("../netlify/functions/api.mjs");
 const root = path.resolve(fileURLToPath(new URL("../site/", import.meta.url))), port = Number(process.argv[2] || 8785);
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff": "font/woff", ".txt": "text/plain" };
-const routes = { "/vault": "/vault.html", "/": "/index.html" };
+const routes = { "/vault": "/vault.html", "/docs": "/docs.html", "/": "/index.html" };
 const pick = p => routes[p] || (p.startsWith("/@") ? "/u.html" : null);
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
