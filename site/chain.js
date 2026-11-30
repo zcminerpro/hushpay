@@ -78,10 +78,10 @@ export function wireChrome() {
 }
 export const fmt = (v, dec = 18) => P.fromUnits(v, dec);
 export const who = (name, addr) => name ? "@" + name : short(addr);
-// Contract address slot: reserved before launch, address with copy and buy after.
+// Contract address slot: hidden when no address is set, address with copy and buy otherwise.
 export function renderCA(box) {
   const ca = CONFIG.TOKEN_CA; box.classList.toggle("live", !!ca);
-  if (!ca) { box.replaceChildren(el("span", { class: "lab" }, "CA"), el("span", { class: "val" }, "$HUSHPAY contract address appears here at launch")); return; }
+  if (!ca) { box.replaceChildren(); box.hidden = true; box.style.display = "none"; return; }
   box.replaceChildren(el("span", { class: "lab" }, "CA"), el("span", { class: "val", title: ca }, ca),
     el("button", { class: "cbtn", type: "button", onclick: () => navigator.clipboard.writeText(ca).then(() => toast("Contract address copied"), () => toast(ca, 8000)) }, "Copy"),
     ...(CONFIG.BUY_URL ? [el("a", { class: "cbtn buy", href: CONFIG.BUY_URL, target: "_blank", rel: "noopener" }, "Buy")] : []));
