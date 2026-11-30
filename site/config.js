@@ -1,8 +1,8 @@
 // Site settings.
 export const CONFIG = {
   SITE: "HUSHPAY",
-  TOKEN_CA: "",            // $HUSHPAY contract address once launched
-  BUY_URL: "",             // where to buy it (launchpad or DEX page) once launched
+  TOKEN_CA: "0xa8540cbdb68731d6e8a8e03ac0f172594da7a8ec",            // $HUSHPAY contract address once launched
+  BUY_URL: "https://montramarkets.xyz/token/0xa8540cbdb68731d6e8a8e03ac0f172594da7a8ec",             // where to buy it (launchpad or DEX page) once launched
   X_URL: "https://x.com/usehushpay",
   CHAIN_ID: 99901,
   CHAIN_NAME: "Elysium",
