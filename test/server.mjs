@@ -1,14 +1,15 @@
 // Local stand-in for Netlify: static files from site/, /api/* through the function, memory storage.
-globalThis.__HUSHPAY_MEMORY__ = true;
+// Uses Solana mainnet through SOLANA_RPC (or the public endpoint).
+globalThis.__MEMORY__ = true;
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const { default: api } = await import("../netlify/functions/api.mjs");
-const root = path.resolve(fileURLToPath(new URL("../site/", import.meta.url))), port = Number(process.argv[2] || 8785);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff": "font/woff", ".txt": "text/plain" };
-const routes = { "/vault": "/vault.html", "/docs": "/docs.html", "/drop": "/drop.html", "/": "/index.html" };
+const root = path.resolve(fileURLToPath(new URL("../site/", import.meta.url))), port = Number(process.argv[2] || 8787);
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff": "font/woff", ".txt": "text/plain", ".json": "application/json" };
+const routes = { "/vault": "/vault.html", "/drop": "/drop.html", "/docs": "/docs.html", "/": "/index.html" };
 const pick = p => routes[p] || (p.startsWith("/@") ? "/u.html" : null);
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
-  if (globalThis.__HUSHPAY_TEST_HANDLER__ && await globalThis.__HUSHPAY_TEST_HANDLER__(req, res)) return;
+  if (globalThis.__TEST_HANDLER__ && await globalThis.__TEST_HANDLER__(req, res, url)) return;
   if (url.pathname.startsWith("/api/")) {
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await api(new Request("http://x" + req.url, { method: req.method, headers: req.headers, body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks) }));

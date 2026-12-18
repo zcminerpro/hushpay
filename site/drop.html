@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1d1426">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/hushpay.css">
-<title>HUSHPAY: Hush Drop</title>
+<title>HUSHPAY: private payouts</title>
 <meta name="description" content="Pay many people privately in one transaction. Every recipient gets their own one-time address.">
 </head><body>
 <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -17,22 +17,22 @@
 
 <main class="wrap page">
   <div>
-    <h1>Hush Drop</h1>
-    <p class="lede">Pay a whole list of people privately, in one transaction. Every recipient gets their own fresh address and their own note, so nobody can see who got what.</p>
+    <h1>Private payouts</h1>
+    <p class="lede">Pay your team, contributors or contest winners privately. Every recipient gets their own fresh address and their own note, so nobody can see who got what.</p>
     <ol class="steps-mini">
-      <li>Paste a list: HUSHPAY names, stealth meta-addresses, or wallets that registered one.</li>
+      <li>Paste a list: HUSHPAY names, meta-addresses, or wallets that have a HUSHPAY link.</li>
       <li>Check it. HUSHPAY shows who can receive privately and the total.</li>
-      <li>Send. One transaction, up to 100 recipients, cheaper than paying them one by one.</li>
+      <li>Send. Up to 8 recipients per transaction; longer lists are split automatically.</li>
     </ol>
-    <div class="metabox"><b>Good for</b>raid and contest rewards, paying a team, community drops. The chain sees one payer and a crowd of strangers.</div>
+    <div class="metabox"><b>Good for</b>paying a team or freelancers, bounties, contest rewards. The chain sees one payer and a crowd of strangers.</div>
   </div>
 
   <form class="card" id="dropForm">
     <p class="cardhead">Recipients</p>
     <label for="list">One per line: <span class="mono">@name amount</span></label>
-    <textarea id="list" rows="8" spellcheck="false" placeholder="@casper 2.5&#10;@lumen 1&#10;@ash&#10;st:eth:0x02...&#10;0x5a35...9487 0.5"></textarea>
+    <textarea id="list" rows="8" spellcheck="false" placeholder="@casper 2.5&#10;@lumen 1&#10;@ash&#10;st:hushpay:...&#10;7xKX...9rTq 0.5"></textarea>
     <label for="each">Amount for lines without one</label>
-    <div class="amt"><input id="each" inputmode="decimal" placeholder="1" autocomplete="off"><span>HYPE</span></div>
+    <div class="amt"><input id="each" inputmode="decimal" placeholder="1" autocomplete="off"><span>SOL</span></div>
     <button class="btn wide ghost" id="checkBtn" type="submit">Check list</button>
     <div class="err" id="dropErr" aria-live="polite"></div>
     <div id="preview" hidden>
@@ -45,6 +45,6 @@
   </form>
 </main>
 
-<footer><div class="wrap"><span>HUSHPAY. Private payments on Elysium with ERC-5564 stealth addresses. HUSHPAY never holds your money or your keys.</span><nav><a href="/vault">Vault</a><a href="/drop">Drop</a><a href="/docs">Docs</a><a data-x href="#">X</a></nav></div><div class="wrap sign"><a href="https://x.com/usehushpay" target="_blank" rel="noopener">@usehushpay</a></div></footer>
+<footer><div class="wrap"><span>HUSHPAY. Private invoices and payment links on Solana. HUSHPAY never holds your money or your keys.</span><nav><a href="/vault">Vault</a><a href="/drop">Payouts</a><a href="/docs">Docs</a><a data-x href="#">X</a></nav></div><div class="wrap sign"><a href="https://x.com/hushpayonsol" target="_blank" rel="noopener">@hushpayonsol</a></div></footer>
 <script type="module" src="/drop.js"></script>
 </body></html>

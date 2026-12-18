@@ -2,8 +2,9 @@
   "name": "hushpay",
   "private": true,
   "type": "module",
-  "description": "Private payments on Elysium with ERC-5564 stealth addresses.",
-  "scripts": { "test": "node test/core.test.mjs && node test/api.test.mjs", "dev": "node test/server.mjs 8785" },
+  "description": "Private invoices and payment links on Solana with stealth addresses.",
+  "scripts": { "vendor": "esbuild tools/vendor-entry.js --bundle --format=esm --minify --platform=browser --define:process.env.NODE_ENV=\"production\" --define:global=globalThis --outfile=site/vendor.js", "test": "node test/core.test.mjs && node test/api.test.mjs", "dev": "node test/server.mjs 8785" },
   "dependencies": { "@netlify/blobs": "^8.1.0" },
+  "devDependencies": { "@noble/curves": "^1.9.0", "@noble/hashes": "^1.8.0", "@scure/base": "^1.2.0", "@solana/web3.js": "^1.98.0", "esbuild": "^0.25.0" },
   "engines": { "node": ">=20" }
 }

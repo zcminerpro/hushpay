@@ -2,74 +2,80 @@
 
 <h1 align="center">HUSHPAY</h1>
 
-<p align="center"><b>Private payments on Elysium.</b><br>
-One link. A new address for every payment. Withdrawals that pay their own gas.</p>
+<p align="center"><b>Private invoices and payment links on Solana.</b><br>
+Your clients pay. Your wallet, balance and other clients stay out of sight.</p>
 
-<p align="center"><a href="https://hushpay.one">hushpay.one</a> &nbsp; <a href="https://x.com/usehushpay">@usehushpay</a></p>
+<p align="center"><a href="https://hushpay.one">hushpay.one</a> · <a href="https://x.com/hushpayonsol">@hushpayonsol</a></p>
 
 ---
 
 ## Why
 
-On Elysium (the Kinetiq L2 that settles to HyperEVM, gas in HYPE), like on every EVM chain, an address is a public ledger page. Share it once and anyone can read your balance, your history and every wallet that ever paid you.
+On Solana an address is a public ledger page. Share it once and anyone can read your balance, your history and every wallet that ever paid you.
 
-HUSHPAY gives you one link, `hushpay.one/@yourname`. Every payment sent through it lands at a fresh one-time address that only you can open. To anyone watching the chain, the payments go to strangers.
+That is a problem for anyone who gets paid by clients. Send your address with an invoice and the client can read your balance, your rates and every other client who paid you.
+
+HUSHPAY gives you one link, `hushpay.one/@yourname`, and invoices built on it. Every payment lands at a fresh one-time address that only you can open. To anyone watching the chain, the payments go to strangers.
+
+## Features
+
+- **Payment link.** `hushpay.one/@yourname`, for any amount.
+- **Private invoices.** `hushpay.one/@yourname?amount=1.5&for=Logo%20design` shows the payer what it is for and fixes the amount. Made from the home page after you claim a link.
+- **Payouts.** `/drop` pays a list of HUSHPAY names, meta-addresses or wallets with a HUSHPAY link, each at their own fresh address. Up to 8 recipients per Solana transaction; longer lists are split.
+- **Vault.** Finds your payments and withdraws them anywhere; each one-time address pays its own fee.
 
 ## How it works
 
-HUSHPAY implements [ERC-5564](https://eips.ethereum.org/EIPS/eip-5564) stealth addresses, scheme 1 (secp256k1 with view tags). Everything that touches keys runs in the browser.
+Stealth addresses on ed25519, the curve Solana accounts already use. Everything that touches keys runs in the browser.
 
 **1. You get a link.** Your wallet signs one message (free, not a transaction). The browser derives two keys from that signature:
 
 ```
 s, v  = spending key, viewing key   (private, never leave the page)
 S = s·G,  V = v·G                   (public)
-meta-address = st:eth:0x<S><V>      (published under your name)
+meta-address = st:hushpay:<S‖V in base58>   (published under your name)
 ```
 
 **2. The payer makes a new address.** For every payment the payer's browser picks a random `r` and computes:
 
 ```
 R = r·G
-h = keccak256(r·V)
-P = S + h·G          -> the one-time address
+h = H("hushpay/v1/stealth" ‖ r·V ‖ R)  mod L
+P = S + h·G          -> the one-time address, a normal Solana account
 ```
 
-One transaction (through Multicall3) sends the HYPE to `P` and posts a public note with `R` and a one-byte view tag to the ERC-5564 Announcer.
+One transaction sends the SOL to `P` and posts a memo `hushpay:1:<R>:<view tag>`. The HUSHPAY beacon account rides along read only, so every payment can be listed with `getSignaturesForAddress`.
 
 **3. Your vault finds it.** Your browser reads the notes and checks each one with the viewing key:
 
 ```
-h = keccak256(v·R)          view tag filters out ~255 of 256 notes cheaply
-p = s + h                   private key of the one-time address
-p·G == P                    -> it is yours
+view tag check             skips ~255 of 256 strangers' notes cheaply
+h = H(… ‖ v·R ‖ R)
+p = s + h                  private scalar of the one-time address
+p·G == P                   -> it is yours
 ```
 
-**4. Withdraw without gas.** The vault signs EIP-1559 transactions with each one-time key, right in the page. Gas is paid out of the payment itself, so your main wallet needs no HYPE and is never linked by a funding transfer.
+**4. Withdraw without fees from your wallet.** The vault signs a Solana transfer with each one-time key, right in the page (a standard ed25519 signature made from the bare scalar). The one-time address is its own fee payer, so your main wallet needs no SOL and is never linked by a funding transfer.
 
-## Hush Drop
+## Programs and accounts
 
-`/drop` pays a whole list of recipients privately in one transaction: HUSHPAY names, stealth meta-addresses, or wallets with a meta-address in the ERC-6538 registry. Each recipient gets their own fresh address and their own announcement, batched through `Multicall3.aggregate3Value` (up to 100 per transaction, about 56,000 gas each instead of 72,000).
+HUSHPAY deploys no program of its own.
 
-## Contracts
-
-HUSHPAY deploys no contract of its own. A payment only touches public contracts already live on Elysium (chain id 99901):
-
-| Contract | Address |
+| What | Address |
 | --- | --- |
-| ERC-5564 Announcer | [`0x55649E01B5Df198D18D95b5cc5051630cfD45564`](https://elysium.kinetiq.xyz/address/0x55649E01B5Df198D18D95b5cc5051630cfD45564) |
-| ERC-6538 Registry | [`0x6538E6bf4B0eBd30A8Ea093027Ac2422ce5d6538`](https://elysium.kinetiq.xyz/address/0x6538E6bf4B0eBd30A8Ea093027Ac2422ce5d6538) |
-| Multicall3 | [`0xcA11bde05977b3631167028862bE2a173976CA11`](https://elysium.kinetiq.xyz/address/0xcA11bde05977b3631167028862bE2a173976CA11) |
+| System Program (moves the SOL) | `11111111111111111111111111111111` |
+| Memo Program (the public note) | `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` |
+| HUSHPAY beacon (read only marker, no key, holds nothing) | `6si5p9jKxwshnAbzgNu6H7Pdr6DgbN4WNtZdHyCZacq4` |
 
 ## Cost
 
-| Action | Who pays | Gas | At 0.5 gwei |
-| --- | --- | --- | --- |
-| Get a link | nobody | 0 (two signatures) | free |
-| Private payment (pay + announce) | payer | ~72,000 | ~0.000036 HYPE |
-| Withdraw one payment | the payment itself | 21,000 | ~0.0000105 HYPE |
+| Action | Who pays | Fee |
+| --- | --- | --- |
+| Get a link | nobody | free (two signatures) |
+| Private payment | payer | 0.000005 SOL |
+| Withdraw one payment | the payment itself | 0.000005 SOL |
 
-HUSHPAY takes no fee.
+The smallest payment is 0.001 SOL, so every one-time address is a rent-exempt account. HUSHPAY takes no fee.
 
 ## Privacy model
 
@@ -79,20 +85,20 @@ HUSHPAY takes no fee.
 
 **Your signature is your key.** Anyone holding the HUSHPAY signature can derive your keys. Sign it only on hushpay.one. The site keeps it in `sessionStorage` for the open tab only.
 
-**The server** maps names to meta-addresses and caches public chain data. It never sees keys, signatures used for keys, payments or balances, and it never returns the wallet behind a name.
+**The server** maps names to meta-addresses, keeps an index of the public notes and relays a few read-only RPC calls. It never sees keys or signatures used for keys, and it never returns the wallet behind a name.
 
 ## Run locally
 
 Node 20 or newer, no build step.
 
 ```
-npm test                    # core crypto + API
-node test/server.mjs        # http://127.0.0.1:8785, in-memory names, real chain
+npm test                    # core crypto + API on a fake chain
+node test/server.mjs        # http://127.0.0.1:8785, in-memory names, Solana mainnet
 ```
 
 On Windows, double-click `Start HUSHPAY.bat`.
 
-End-to-end test with a mocked wallet and a fake chain (Python + Playwright):
+End-to-end test with two mock Phantom wallets on a fake Solana (Python + Playwright):
 
 ```
 node test/e2e-server.mjs 8797 &
@@ -101,29 +107,37 @@ cd test && python3 e2e.py
 
 ## Deploy
 
-Netlify, from this repository: publish directory `site`, functions `netlify/functions` (already set in `netlify.toml`). Names and network data are stored in Netlify Blobs.
+Netlify, from this repository: publish directory `site`, functions `netlify/functions` (already set in `netlify.toml`). Names and the note index are stored in Netlify Blobs.
+
+Set the environment variable `SOLANA_RPC` to a private RPC URL (Helius, QuickNode, Triton). The public endpoint works but is rate-limited. The page never sees this URL: it calls `/api/rpc`, which only allows read calls and `sendTransaction`.
+
+After launch, put the mint address in `site/config.js` (`TOKEN_CA`) and the buy page in `BUY_URL`.
 
 ## Layout
 
 ```
 site/
-  hushpay-core.js    keccak, secp256k1, ABI, ERC-5564 stealth math, EIP-1559 signing. No dependencies.
-  home.js            claim a link, the two-view demo, live network data
-  pay.js             pay @name privately
+  hushpay-core.js    ed25519 stealth math, notes, transactions. Uses vendor.js.
+  vendor.js          @noble/curves, @noble/hashes, @scure/base and @solana/web3.js, bundled (npm run vendor)
+  chain.js           wallet (Phantom, Solflare, Backpack), RPC relay, helpers
+  home.js            claim a link, make invoice links, the two-view demo, live network data
+  pay.js             pay @name or an invoice privately
+  drop.js            payouts to a list
+  docs.html          docs
   vault.js           scan notes, balances, withdraw all
-  drop.js            Hush Drop: many private payments in one transaction
-  docs.html          user docs
-  index.html  u.html  vault.html  hushpay.css
+  index.html  u.html  vault.html  drop.html  hushpay.css
 netlify/functions/
-  api.mjs            names -> meta-addresses, cached network stats
-test/                unit, API and end-to-end tests, local server
+  api.mjs            names, note index, network stats, RPC relay
+test/                unit, API and end-to-end tests, fake chain, local server
+tools/               vendor bundle entry
+brand/               logo, X avatar and banner
 ```
 
 ## Status
 
-Early and unaudited. The cryptography follows a public standard and the contracts are shared, but the HUSHPAY code is new. Start with small amounts.
+Early and unaudited. The math is standard and the programs are Solana's own, but the HUSHPAY code is new. Start with small amounts.
 
-The only official `$HUSHPAY` contract address is the one published on hushpay.one and by [@usehushpay](https://x.com/usehushpay) on X.
+The only official `$HUSHPAY` mint address is the one published on hushpay.one and by [@hushpayonsol](https://x.com/hushpayonsol) on X.
 
 ## License
 

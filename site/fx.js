@@ -8,13 +8,12 @@ export function fogText(text, mode = "dissolve", wait = 1600) {
 }
 // Keys are derived from one wallet signature, kept only for this browser tab.
 import * as Gh from "./hushpay-core.js";
-import { eth } from "./chain.js";
+import { signMessage } from "./chain.js";
 export async function vaultKeys(addr, { ask = true } = {}) {
-  let sig = null; try { sig = sessionStorage.getItem("hushpay.sig." + addr); } catch { }
+  let sig = null; try { const s = sessionStorage.getItem("hushpay.sig." + addr); if (s) sig = Gh.unb64(s); } catch { }
   if (!sig && ask) {
-    sig = await eth().request({ method: "personal_sign", params: ["0x" + Gh.hex(Gh.utf8(Gh.keyText(addr))), addr] });
-    if (Gh.recoverAddress(Gh.keyText(addr), sig) !== addr) throw new Error("The wallet signed with a different address. Switch accounts and try again.");
-    try { sessionStorage.setItem("hushpay.sig." + addr, sig); } catch { }
+    sig = await signMessage(Gh.keyText(addr), addr);
+    try { sessionStorage.setItem("hushpay.sig." + addr, Gh.b64(sig)); } catch { }
   }
   return sig ? Gh.keysFromSig(sig) : null;
 }
